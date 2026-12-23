@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>VEXE — Virtual Home</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080b12;color:#fff;font-family:Inter,system-ui,Arial}canvas{display:block}
+#hud{position:fixed;inset:0;pointer-events:none;background:linear-gradient(180deg,#050811b8,transparent 25%,transparent 70%,#050811b8)}
+.top{position:absolute;top:22px;left:24px;right:24px;display:flex;justify-content:space-between;align-items:center}.brand{font-weight:900;letter-spacing:.22em;font-size:19px}.brand span{color:#8de4d0}.pill{border:1px solid #ffffff30;background:#0b1424aa;padding:9px 14px;border-radius:30px;font-size:12px;color:#cbd5e1}
+.bottom{position:absolute;left:24px;bottom:24px}.room{font-size:12px;letter-spacing:.18em;color:#8de4d0;text-transform:uppercase}.name{font-size:clamp(25px,5vw,46px);font-weight:750;margin-top:5px}.hint{font-size:13px;color:#c4cad5;margin-top:8px}
+#start{pointer-events:auto;position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at center,#142238aa,#050811dd);backdrop-filter:blur(5px)}
+.panel{width:min(480px,calc(100% - 36px));padding:34px;border:1px solid #ffffff20;border-radius:24px;background:#0b1220eF;box-shadow:0 30px 100px #0009}.eyebrow{color:#8de4d0;letter-spacing:.22em;font-size:11px;font-weight:700}.panel h1{font-size:38px;line-height:1.05;margin:13px 0}.panel p{color:#aeb8c8;line-height:1.6;font-size:14px}.go{margin-top:18px;border:0;border-radius:12px;padding:14px 22px;background:#8de4d0;color:#07131b;font-weight:800;font-size:14px;width:100%;cursor:pointer}.keys{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.keys span{font-size:11px;color:#d5deea;border:1px solid #ffffff20;border-radius:7px;padding:7px 9px}
+#cross{position:fixed;left:50%;top:50%;width:12px;height:12px;transform:translate(-50%,-50%);opacity:.65;pointer-events:none}#cross:before,#cross:after{content:"";position:absolute;background:#fff;border-radius:2px}#cross:before{width:12px;height:1px;top:5px}#cross:after{height:12px;width:1px;left:5px}
+#mobile{display:none;position:fixed;bottom:25px;right:20px;pointer-events:auto;gap:8px}#mobile button{width:48px;height:48px;border-radius:50%;border:1px solid #ffffff50;background:#0b1424bb;color:white;font-size:18px}
+@media(max-width:700px){.top{top:14px;left:14px;right:14px}.bottom{left:16px;bottom:18px}.pill{font-size:10px;padding:8px}.brand{font-size:16px}#mobile{display:grid;grid-template-columns:repeat(2,48px)}.panel{padding:26px}.panel h1{font-size:32px}}
+</style>
+</head>
+<body>
+<div id="hud"><div class="top"><div class="brand">VEXE<span>.</span></div><div class="pill">IMMERSIVE 3D HOME · PREVIEW</div></div><div class="bottom"><div class="room" id="room">WELCOME HOME</div><div class="name" id="roomname">Your space. Your world.</div><div class="hint" id="hint">Explore the house in first person.</div></div></div>
+<div id="cross"></div>
+<div id="start"><div class="panel"><div class="eyebrow">VEXE / VIRTUAL ARCHITECTURE</div><h1>Step inside<br>your next world.</h1><p>11-room concept preview. Walk through a designed 3D home, look around freely and discover each space.</p><button class="go" id="enter">ENTER THE HOUSE</button><div class="keys"><span>W A S D · MOVE</span><span>MOUSE · LOOK</span><span>ESC · PAUSE</span></div></div></div>
+<div id="mobile"><button data-m="forward">↑</button><button data-m="right">→</button><button data-m="left">←</button><button data-m="back">↓</button></div>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.170.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x9eb8c7);scene.fog=new THREE.Fog(0x9eb8c7,22,65);
+const camera=new THREE.PerspectiveCamera(72,innerWidth/innerHeight,.1,100);camera.position.set(0,1.65,7);
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;document.body.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xdceeff,0x4b4037,2));const sun=new THREE.DirectionalLight(0xffe4c4,3.2);sun.position.set(-8,12,7);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);scene.add(sun);
+const mat=(c,r=.75,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
+const wall=mat(0xe4dfd4),dark=mat(0x26313c),wood=mat(0x80563a),floor=mat(0x8c725b),fabric=mat(0x667d83),white=mat(0xf1eee7),black=mat(0x171d24),gold=mat(0xb68b55,.35,.65),green=mat(0x456d59);
+function box(x,y,z,w,h,d,material,shadow=true){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);o.position.set(x,y,z);o.castShadow=shadow;o.receiveShadow=true;scene.add(o);return o}
+function room(x,z,w,d,label){box(x,0,z,w,.18,d,floor);box(x,3,z,w,.16,d,white);box(x-w/2,1.5,z,.16,3,d,wall);box(x+w/2,1.5,z,.16,3,d,wall);box(x,1.5,z-d/2,w,3,.16,wall);box(x,1.5,z+d/2,w,3,.16,wall);return label}
+function lamp(x,z){const l=new THREE.PointLight(0xffd8a1,32,9);l.position.set(x,2.65,z);scene.add(l);const s=new THREE.Mesh(new THREE.SphereGeometry(.13,16,12),mat(0xffe3b2,.3));s.position.copy(l.position);scene.add(s)}
+// Connected open-plan home: lounge, kitchen, bedroom, studio.
+room(0,0,9,9,'Living room');room(-10,0,8,9,'Kitchen');room(10,0,8,9,'Bedroom');room(0,-11,9,9,'Studio');
+box(-4.5,1.5,0,.16,3,4,wall);box(4.5,1.5,0,.16,3,4,wall);
+lamp(0,0);lamp(-10,0);lamp(10,0);lamp(0,-11);
+// living room
+box(-1,.45,1,3.3,.65,1.25,fabric);box(-1,.9,.45,3.3,.55,.2,fabric);box(-2.45,.5,1,.2,.8,1.3,wood);box(.45,.5,1,.2,.8,1.3,wood);box(1,.35,-1.6,2.2,.35,1,wood);box(1,1.15,-2.05,2.8,1.3,.12,black);box(1,1.15,-1.96,2.5,1.05,.02,mat(0x294c59,.3));box(-3,1.1,-3.5,1.3,1.5,.1,dark);box(-3,2,-3.5,1.35,.08,.16,gold);
+// kitchen
+for(let i=0;i<4;i++){box(-12.7+i*1.7,.55,-3.3,1.55,1.1,1.15,white);box(-12.7+i*1.7,1.14,-3.3,1.58,.08,1.18,dark)}box(-10,1.15,-1.3,4,.12,1.3,wood);box(-10,1.55,-1.3,4,.75,.12,white);box(-10,2.1,-1.3,4,.08,.9,wood);
+// bedroom
+box(10,.55,1,4.2,.6,3.2,white);box(10,.92,-.45,4.2,.25,.35,fabric);box(8,1.2,-.35,.1,.55,.1,gold);box(12,1.2,-.35,.1,.55,.1,gold);box(13,.9,-3,1.3,1.8,.3,wood);box(13,1.85,-3,1.3,.08,.35,gold);
+// studio
+box(-1,.5,-12,4,.12,2.2,wood);box(-1,1,-12,4,.9,.12,dark);box(-1,1.45,-12,2.3,.55,.05,mat(0x1a3446));box(1,1.5,-12,1.2,.65,.05,mat(0x3d6472));box(2.9,.55,-9,1.2,1.1,1.2,black);box(2.9,1.2,-9,1.2,.15,.15,gold);
+for(const [x,z] of [[-3,3],[3,3],[-13,3],[-7,3],[7,3],[13,3],[-3,-14],[3,-14]]){const p=new THREE.Mesh(new THREE.CylinderGeometry(.12,.18,1.1,12),wood);p.position.set(x,.55,z);scene.add(p);const c=new THREE.Mesh(new THREE.SphereGeometry(.65,16,12),green);c.position.set(x,1.35,z);scene.add(c)}
+// corridor portal frames
+for(const [x,z] of [[-4.5,0],[4.5,0],[0,-4.5],[0,-6.5]]){box(x,1.4,z,.12,2.8,.2,gold)}
+const keys={};addEventListener('keydown',e=>keys[e.code]=true);addEventListener('keyup',e=>keys[e.code]=false);
+let yaw=0,pitch=0,locked=false;const start=document.getElementById('start');
+document.getElementById('enter').onclick=()=>{start.style.display='none';if(innerWidth>700)renderer.domElement.requestPointerLock?.()};
+document.addEventListener('pointerlockchange',()=>locked=document.pointerLockElement===renderer.domElement);
+document.addEventListener('mousemove',e=>{if(locked){yaw-=e.movementX*.002;pitch-=e.movementY*.002;pitch=Math.max(-1.2,Math.min(1.2,pitch))}});
+let touchMove={};document.querySelectorAll('[data-m]').forEach(b=>{const k=b.dataset.m;b.onpointerdown=()=>touchMove[k]=true;b.onpointerup=b.onpointerleave=()=>touchMove[k]=false});
+let last=performance.now();function animate(t){requestAnimationFrame(animate);const dt=Math.min((t-last)/1000,.04);last=t;
+const f=(keys.KeyW||keys.ArrowUp||touchMove.forward?1:0)-(keys.KeyS||keys.ArrowDown||touchMove.back?1:0);const s=(keys.KeyD||keys.ArrowRight||touchMove.right?1:0)-(keys.KeyA||keys.ArrowLeft||touchMove.left?1:0);const speed=4*dt;camera.position.x+=(-Math.sin(yaw)*f+Math.cos(yaw)*s)*speed;camera.position.z+=(-Math.cos(yaw)*f-Math.sin(yaw)*s)*speed;camera.position.x=THREE.MathUtils.clamp(camera.position.x,-13.5,13.5);camera.position.z=THREE.MathUtils.clamp(camera.position.z,-15.5,4.5);camera.position.y=1.65;camera.rotation.order='YXZ';camera.rotation.set(pitch,yaw,0);
+const x=camera.position.x,z=camera.position.z;let r='LIVING ROOM',n='The heart of the home';if(x< -5){r='KITCHEN';n='Made for gathering'}else if(x>5){r='MASTER BEDROOM';n='A quiet place to reset'}else if(z< -6){r='CREATIVE STUDIO';n='Ideas live here'}document.getElementById('room').textContent=r;document.getElementById('roomname').textContent=n;
+renderer.render(scene,camera)}requestAnimationFrame(animate);
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+</script></body></html>
