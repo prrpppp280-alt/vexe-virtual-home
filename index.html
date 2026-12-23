@@ -1,89 +1,103 @@
 <!doctype html>
-<html lang="uz">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#080d13"><meta name="description" content="VEXE — realistik 3D virtual uy. Uy ichida erkin yuring va ekran orqali atrofga qarang.">
-<title>VEXE — Immersive 3D Home</title>
+<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#101820"><title>VEXE — Modern House Experience</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080d13;color:#fff;font-family:Inter,system-ui,Arial;touch-action:none}canvas{display:block}
-#hud{position:fixed;inset:0;pointer-events:none;background:linear-gradient(180deg,#030812a8,transparent 22%,transparent 76%,#030812a8)}
-.top{position:absolute;top:20px;left:22px;right:22px;display:flex;justify-content:space-between;align-items:center}.brand{font-weight:950;letter-spacing:.24em;font-size:20px;text-shadow:0 2px 16px #000}.brand span{color:#91ead6}.pill{border:1px solid #ffffff28;background:#081421bd;backdrop-filter:blur(12px);padding:9px 14px;border-radius:30px;font-size:11px;letter-spacing:.1em;color:#d5e3e9}
-.bottom{position:absolute;left:24px;bottom:23px}.room{font-size:11px;letter-spacing:.2em;color:#91ead6;text-transform:uppercase;font-weight:800}.name{font-size:clamp(25px,5vw,43px);font-weight:760;margin-top:5px;text-shadow:0 2px 20px #000}.hint{font-size:12px;color:#d0d8df;margin-top:7px}
-#start{pointer-events:auto;position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at center,#14283ac9,#03070deF);backdrop-filter:blur(7px);z-index:5}
-.panel{width:min(490px,calc(100% - 34px));padding:34px;border:1px solid #ffffff25;border-radius:25px;background:linear-gradient(145deg,#111e2ceF,#08111cf2);box-shadow:0 30px 100px #000b}.eyebrow{color:#91ead6;letter-spacing:.23em;font-size:10px;font-weight:800}.panel h1{font-size:clamp(31px,7vw,43px);line-height:1.03;margin:14px 0}.panel p{color:#b7c3ce;line-height:1.65;font-size:13px}.go{margin-top:15px;border:0;border-radius:12px;padding:15px 22px;background:linear-gradient(100deg,#9af0dc,#62cbbd);color:#07131b;font-weight:900;font-size:13px;width:100%;cursor:pointer;box-shadow:0 8px 30px #68d8c533}.keys{display:flex;gap:7px;flex-wrap:wrap;margin-top:15px}.keys span{font-size:10px;color:#d5deea;border:1px solid #ffffff20;border-radius:7px;padding:7px 9px}
-#cross{position:fixed;left:50%;top:50%;width:12px;height:12px;transform:translate(-50%,-50%);opacity:.7;pointer-events:none}#cross:before,#cross:after{content:"";position:absolute;background:#fff;border-radius:2px}#cross:before{width:12px;height:1px;top:5px}#cross:after{height:12px;width:1px;left:5px}
-#mobile{display:none;position:fixed;bottom:22px;right:17px;pointer-events:auto;grid-template-columns:repeat(3,47px);grid-template-rows:repeat(2,47px);gap:6px;z-index:3}
-#mobile button,#tools button{border:1px solid #ffffff55;background:#091827c9;color:white;backdrop-filter:blur(9px);font-size:18px;touch-action:none;box-shadow:0 5px 20px #0005}
-#mobile button{border-radius:14px}#mobile [data-m=forward]{grid-column:2}#mobile [data-m=left]{grid-column:1;grid-row:2}#mobile [data-m=back]{grid-column:2;grid-row:2}#mobile [data-m=right]{grid-column:3;grid-row:2}
-#tools{position:fixed;right:20px;top:76px;display:flex;gap:7px;pointer-events:auto;z-index:3}#tools button{font-size:11px;padding:9px 11px;border-radius:10px}
-#looktip{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);font-size:10px;color:#e8f4f0;background:#081421a8;padding:8px 12px;border-radius:20px;pointer-events:none;display:none}
-@media(max-width:700px){.top{top:13px;left:14px;right:14px}.bottom{left:16px;bottom:17px}.pill{font-size:9px;padding:8px}.brand{font-size:16px}#mobile{display:grid}.panel{padding:26px}.panel p{font-size:12px}#tools{right:13px;top:60px}#looktip{display:block;bottom:135px}}
-</style>
-</head>
-<body>
-<div id="hud"><div class="top"><div class="brand">VEXE<span>.</span></div><div class="pill">REALTIME 3D · INTERACTIVE HOME</div></div><div class="bottom"><div class="room" id="room">WELCOME HOME</div><div class="name" id="roomname">Your space. Your world.</div><div class="hint" id="hint">Move around and explore every corner.</div></div></div>
-<div id="cross"></div><div id="looktip">Ekranda suring — atrofga qarang</div>
-<div id="tools"><button id="full">⛶ FULLSCREEN</button></div>
-<div id="start"><div class="panel"><div class="eyebrow">VEXE / VIRTUAL ARCHITECTURE</div><h1>Step inside<br>your own world.</h1><p>Real vaqt rejimidagi 3D uy maketi. Kompyuterda WASD va sichqoncha, telefonda esa tugmalar bilan yuring — ekranni surib atrofga 360° qarang.</p><button class="go" id="enter">ENTER THE HOUSE</button><div class="keys"><span>W A S D · MOVE</span><span>MOUSE / TOUCH · LOOK</span><span>ESC · PAUSE</span></div></div></div>
-<div id="mobile"><button data-m="forward">↑</button><button data-m="left">←</button><button data-m="back">↓</button><button data-m="right">→</button></div>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#9baeb8;color:#fff;font-family:Inter,system-ui,Arial;touch-action:none}canvas{display:block}
+#hud{position:fixed;inset:0;pointer-events:none;background:linear-gradient(180deg,#07111c9c,transparent 19%,transparent 76%,#07111c99)}.top{position:absolute;top:16px;left:20px;right:20px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:950;letter-spacing:.25em;font-size:20px}.brand span{color:#8fe8d4}.tag{font-size:10px;letter-spacing:.12em;border:1px solid #ffffff35;background:#0a1726b8;padding:9px 13px;border-radius:20px}.bottom{position:absolute;left:22px;bottom:20px}.room{font-size:10px;letter-spacing:.2em;color:#8fe8d4;font-weight:800}.name{font-size:clamp(22px,4vw,36px);font-weight:800;margin-top:5px;text-shadow:0 2px 14px #000}.sub{font-size:11px;color:#dce6eb;margin-top:5px}
+#start{position:fixed;inset:0;z-index:10;display:grid;place-items:center;background:radial-gradient(ellipse,#233b4bdb,#07101cf5);backdrop-filter:blur(8px)}.panel{width:min(460px,calc(100% - 32px));padding:30px;border:1px solid #ffffff2b;border-radius:24px;background:#101e2aee;box-shadow:0 25px 90px #0009}.eyebrow{color:#8fe8d4;font-size:10px;font-weight:900;letter-spacing:.24em}.panel h1{font-size:clamp(32px,7vw,45px);line-height:1;margin:15px 0}.panel p{color:#c1ccd3;font-size:13px;line-height:1.7}.go{width:100%;border:0;border-radius:12px;padding:15px;background:linear-gradient(100deg,#a2f0dd,#62cabb);font-weight:900;color:#06141b;margin-top:12px}
+#controls{position:fixed;inset:0;pointer-events:none;z-index:4}#stick{position:absolute;left:20px;bottom:24px;width:132px;height:132px;border-radius:50%;border:1px solid #ffffff65;background:#09182770;backdrop-filter:blur(6px);pointer-events:auto;touch-action:none}#knob{position:absolute;width:54px;height:54px;border-radius:50%;left:38px;top:38px;background:linear-gradient(145deg,#b7f7e8,#58bcae);border:2px solid #ffffffa0;box-shadow:0 4px 18px #0008}#sticklabel{position:absolute;left:0;right:0;bottom:-17px;text-align:center;font-size:9px;letter-spacing:.14em;color:#fff;text-shadow:0 1px 5px #000}
+#looklabel{position:absolute;right:18px;bottom:30px;font-size:10px;background:#091827a8;padding:9px 12px;border-radius:20px;color:#e5f2f1;pointer-events:none}
+#actions{position:fixed;right:18px;top:68px;z-index:5;display:flex;gap:7px}#actions button{border:1px solid #ffffff55;background:#091827c9;color:#fff;border-radius:10px;padding:9px 12px;font-size:10px}
+#info{position:fixed;left:50%;top:65px;transform:translateX(-50%);z-index:6;display:none;width:min(320px,calc(100% - 34px));padding:13px 16px;background:#0a1726eF;border:1px solid #ffffff35;border-radius:14px;text-align:center;pointer-events:none}#info strong{display:block;color:#9cf0dd;font-size:13px}#info span{font-size:11px;color:#d4e0e7}
+#cross{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:10px;height:10px;border:1px solid #ffffffa0;border-radius:50%;pointer-events:none}
+@media(min-width:800px){#stick{width:145px;height:145px}#knob{left:43px;top:43px}#looklabel{display:none}}@media(max-width:700px){.top{left:13px;right:13px;top:12px}.brand{font-size:16px}.tag{font-size:8px;padding:8px}.bottom{left:15px;bottom:15px}.name{font-size:24px}#stick{left:14px;bottom:22px;width:120px;height:120px}#knob{left:33px;top:33px;width:52px;height:52px}#looklabel{right:13px;bottom:28px;font-size:9px}#actions{right:12px;top:55px}}
+</style></head><body>
+<div id="hud"><div class="top"><div class="brand">VEXE<span>.</span></div><div class="tag">MODERN HOUSE · INTERACTIVE 3D</div></div><div class="bottom"><div class="room" id="room">WELCOME HOME</div><div class="name" id="roomname">Modern family residence</div><div class="sub">Buyumga teging — u haqida ma’lumot chiqadi.</div></div></div>
+<div id="cross"></div><div id="info"><strong id="infotitle"></strong><span id="infotext"></span></div>
+<div id="actions"><button id="full">⛶ FULLSCREEN</button><button id="reset">↺ RESET</button></div>
+<div id="controls"><div id="stick"><div id="knob"></div><div id="sticklabel">MOVE · X / Z</div></div><div id="looklabel">O‘ng tomonni suring — qarash</div></div>
+<div id="start"><div class="panel"><div class="eyebrow">VEXE / ARCHITECTURE EXPERIENCE</div><h1>Step into<br>your home.</h1><p>Rasmdagi reja asosida zamonaviy uy: 3 ta yotoqxona, oshxona, ovqatlanish va mehmonxona, hammom, ensuite va garaj. Chap joystick bilan gorizontal/vertikal yuring. Ekranning o‘ng qismini surib atrofga qarang. Mebel va buyumlarga teging.</p><button class="go" id="enter">UYGA KIRISH</button></div></div>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.170.0/build/three.module.js"}}</script>
 <script type="module">
 import * as THREE from 'three';
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x9aafbb);scene.fog=new THREE.Fog(0x9aafbb,28,78);
-const camera=new THREE.PerspectiveCamera(72,innerWidth/innerHeight,.1,120);camera.position.set(0,1.65,7);
-const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.18;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.useLegacyLights=false;document.body.appendChild(renderer.domElement);
-scene.add(new THREE.HemisphereLight(0xe6f3ff,0x554536,1.8));
-const sun=new THREE.DirectionalLight(0xffe8ca,3.1);sun.position.set(-9,14,8);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-25;sun.shadow.camera.right=25;sun.shadow.camera.top=25;sun.shadow.camera.bottom=-25;sun.shadow.bias=-.00025;scene.add(sun);
-const fill=new THREE.DirectionalLight(0xb5d9ff,.75);fill.position.set(8,7,-10);scene.add(fill);
-function texture(base,kind='noise'){const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.fillStyle=base;x.fillRect(0,0,256,256);if(kind==='wood'){for(let i=0;i<90;i++){x.strokeStyle=i%3?'rgba(30,17,9,.10)':'rgba(255,220,170,.10)';x.lineWidth=Math.random()*2+0.4;x.beginPath();let y=Math.random()*256;x.moveTo(0,y);x.bezierCurveTo(80,y-12,170,y+14,256,y+(Math.random()-.5)*20);x.stroke()}}else{for(let i=0;i<7000;i++){const a=Math.random()*.08;x.fillStyle=Math.random()>.5?'rgba(255,255,255,'+a+')':'rgba(0,0,0,'+a+')';x.fillRect(Math.random()*256,Math.random()*256,1.5,1.5)}}const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;return t}
-const woodTex=texture('#896347','wood'),wallTex=texture('#e5e0d7'),fabricTex=texture('#6b7e83'),floorTex=texture('#92775e','wood');
-const mat=(c,r=.75,m=0,map=null)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m,map});
-const wall=mat(0xffffff,.94,0,wallTex),dark=mat(0x27313a,.72),wood=mat(0xffffff,.58,0,woodTex),floor=mat(0xffffff,.78,0,floorTex),fabric=mat(0xffffff,.98,0,fabricTex),white=mat(0xf3f0e8,.45),black=mat(0x151b21,.35,.15),gold=mat(0xb68b55,.3,.65),green=mat(0x456d59,.9),glass=new THREE.MeshPhysicalMaterial({color:0xb8d8e8,roughness:.08,metalness:.05,transparent:true,opacity:.25});
-function box(x,y,z,w,h,d,material,shadow=true){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);o.position.set(x,y,z);o.castShadow=shadow;o.receiveShadow=true;scene.add(o);return o}
-function room(x,z,w,d){box(x,0,z,w,.18,d,floor);box(x,3,z,w,.16,d,white);box(x-w/2,1.5,z,.16,3,d,wall);box(x+w/2,1.5,z,.16,3,d,wall);box(x,1.5,z-d/2,w,3,.16,wall);box(x,1.5,z+d/2,w,3,.16,wall)}
-function lamp(x,z){const l=new THREE.PointLight(0xffd8a1,24,10,1.7);l.position.set(x,2.65,z);scene.add(l);const s=new THREE.Mesh(new THREE.SphereGeometry(.12,20,14),new THREE.MeshStandardMaterial({color:0xffe5b7,emissive:0xffc46b,emissiveIntensity:1.8}));s.position.copy(l.position);scene.add(s)}
-function plant(x,z){const pot=new THREE.Mesh(new THREE.CylinderGeometry(.22,.28,.5,20),mat(0x9b7558));pot.position.set(x,.25,z);scene.add(pot);for(let i=0;i<7;i++){const leaf=new THREE.Mesh(new THREE.SphereGeometry(.28,12,10),green);leaf.scale.set(.7,1.8,.55);leaf.position.set(x+Math.cos(i)*.25,.85+Math.random()*.2,z+Math.sin(i)*.25);leaf.rotation.z=(Math.random()-.5)*.6;scene.add(leaf)}}
-function rug(x,z,w,d){const r=box(x,.105,z,w,.035,d,mat(0x9b8874,.98));r.receiveShadow=true;for(let i=0;i<2;i++){box(x, .13,z-d/2+.08+i*(d-.16),w-.18,.008,.012,gold,false)}}
-room(0,0,9,9);room(-10,0,8,9);room(10,0,8,9);room(0,-11,9,9);
-box(-4.5,1.5,0,.16,3,4,wall);box(4.5,1.5,0,.16,3,4,wall);
-lamp(0,0);lamp(-10,0);lamp(10,0);lamp(0,-11);
-// lounge: sectional sofa, coffee table, TV feature wall and rug
-rug(-.6,1.1,5.3,3.5);box(-1,.43,1,3.35,.62,1.3,fabric);box(-1,.88,.42,3.35,.38,.22,fabric);box(-2.55,.5,1,.22,.8,1.35,wood);box(.55,.5,1,.22,.8,1.35,wood);
-for(let i=0;i<3;i++)box(-2+i*1,.77,.98,.72,.12,.9,mat(0x829397,.98));
-box(1,.35,-1.6,2.25,.34,1.05,wood);box(1,.54,-1.6,2.1,.05,.9,white);box(1,1.15,-2.05,2.8,1.3,.13,black);box(1,1.15,-1.97,2.53,1.05,.025,mat(0x1c3c4b,.22));box(-3,1.1,-3.5,1.3,1.5,.1,dark);box(-3,2,-3.5,1.35,.08,.16,gold);plant(3,-3.2);
-// kitchen cabinets, island, sink and stools
-for(let i=0;i<4;i++){box(-12.7+i*1.7,.55,-3.3,1.55,1.1,1.15,white);box(-12.7+i*1.7,1.14,-3.3,1.58,.08,1.18,dark);box(-12.7+i*1.7,1.65,-3.86,1.48,.9,.12,wood)}
-box(-10,1.15,-1.3,4,.12,1.3,wood);box(-10,1.23,-1.3,3.8,.05,1.1,white);box(-10,1.55,-1.3,4,.7,.12,white);box(-10,2.1,-1.3,4,.08,.9,wood);
-for(let i=0;i<3;i++){const stool=box(-11.4+i*1.4,.48,.2,.55,.08,.55,wood);const leg=box(-11.4+i*1.4,.23,.2,.09,.42,.09,dark)}
-// bedroom with layered bedding, headboard and side tables
-rug(10,1.3,5,4);box(10,.48,1,4.2,.58,3.2,white);box(10,.82,-.45,4.2,.22,.35,fabric);box(10,.9,.55,3.8,.12,2.1,mat(0xd5dce0,.95));box(8.95,1.05,-.2,1.15,.22,.7,white);box(11.05,1.05,-.2,1.15,.22,.7,white);box(10,1.25,-.55,4.3,1.3,.16,wood);
-for(const x of [7.2,12.8]){box(x,.45,-.5,1,.8,.8,wood);box(x,.88,-.5,1.05,.06,.85,gold);lamp(x,-.5)}
-box(13,1,-3,1.3,1.8,.3,wood);box(13,1.95,-3,1.3,.08,.35,gold);plant(7,-3.1);
-// creative studio
-rug(-1,-12,5,3);box(-1,.5,-12,4,.12,2.2,wood);box(-1,1,-12,4,.9,.12,dark);box(-1,1.45,-12,2.3,.55,.05,mat(0x1a3446,.22));box(1,1.5,-12,1.2,.65,.05,mat(0x3d6472,.2));box(2.9,.55,-9,1.2,1.1,1.2,black);box(2.9,1.2,-9,1.2,.15,.15,gold);
-for(let i=0;i<3;i++)box(-2.4+i*.8,1.08,-12.8,.45,.08,.35,gold);
-// picture frames, window panes and daylight
-for(const [x,z] of [[-4.41,-1.5],[4.41,1.3],[-10, -4.38],[10,-4.38],[0,-15.38]]){const w=1.9,h=1.35;box(x,2,z,w,h,.08,dark);box(x,2,z-.05,w-.14,h-.14,.04,glass);box(x,2,z-.09,.045,h,.05,white);box(x,2,z-.09,w,.045,.05,white)}
-for(const [x,z] of [[-3,3],[3,3],[-13,3],[-7,3],[7,3],[13,3],[-3,-14],[3,-14]])plant(x,z);
-// portal trim and subtle ceiling beams
-for(const [x,z] of [[-4.5,0],[4.5,0],[0,-4.5],[0,-6.5]])box(x,1.4,z,.12,2.8,.2,gold);
-for(let i=0;i<4;i++)box(-3.2+i*2.1,2.91,0,.035,.05,8.5,wood,false);
-const keys={};addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='Escape')document.getElementById('start').style.display='grid'});addEventListener('keyup',e=>keys[e.code]=false);
-let yaw=0,pitch=0,locked=false,active=false;const start=document.getElementById('start');
-document.getElementById('enter').onclick=()=>{start.style.display='none';active=true;if(innerWidth>700)renderer.domElement.requestPointerLock?.()};
+const scene=new THREE.Scene();scene.background=new THREE.Color(0xb8c9d1);scene.fog=new THREE.Fog(0xb8c9d1,24,65);
+const camera=new THREE.PerspectiveCamera(72,innerWidth/innerHeight,.1,100);camera.position.set(0,1.65,5.8);
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.8));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.22;renderer.outputColorSpace=THREE.SRGBColorSpace;document.body.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xeaf4ff,0x6a5948,2));
+const sun=new THREE.DirectionalLight(0xffe9d1,3.3);sun.position.set(-8,14,9);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-18;sun.shadow.camera.right=18;sun.shadow.camera.top=18;sun.shadow.camera.bottom=-18;scene.add(sun);
+const fill=new THREE.DirectionalLight(0xc5e4ff,.8);fill.position.set(8,6,-8);scene.add(fill);
+function tex(base,woodgrain=false){const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');g.fillStyle=base;g.fillRect(0,0,256,256);for(let i=0;i<woodgrain?110:2500;i++){g.fillStyle=woodgrain?(i%2?'#ffffff0d':'#24180e0c'):(Math.random()>.5?'#ffffff0a':'#00000008');if(woodgrain){g.fillRect(0,Math.random()*256,256,1+Math.random()*2)}else g.fillRect(Math.random()*256,Math.random()*256,2,2)}const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;return t}
+const woodT=tex('#9a7657',true),stoneT=tex('#e7e4df'),floorT=tex('#b79b7b',true);
+const M=(c,r=.7,m=0,map=null)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m,map});
+const plaster=M(0xffffff,.9,0,stoneT),wood=M(0xffffff,.48,0,woodT),floorMat=M(0xffffff,.72,0,floorT),dark=M(0x20272c,.4,.2),white=M(0xf4f1eb,.55),fabric=M(0x89999a,.95),blue=M(0x526b79,.9),gold=M(0xb99a6c,.35,.5),green=M(0x426c4c,.9),glass=new THREE.MeshPhysicalMaterial({color:0xa9d2e4,roughness:.08,metalness:.05,transparent:true,opacity:.22});
+const clickable=[];
+function box(x,y,z,w,h,d,material,name='',desc=''){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;scene.add(o);if(name){o.userData={name,desc};clickable.push(o)}return o}
+function cylinder(x,y,z,rt,rb,h,material,name='',desc=''){const o=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,24),material);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;scene.add(o);if(name){o.userData={name,desc};clickable.push(o)}return o}
+function sphere(x,y,z,r,material,name='',desc=''){const o=new THREE.Mesh(new THREE.SphereGeometry(r,24,16),material);o.position.set(x,y,z);scene.add(o);if(name){o.userData={name,desc};clickable.push(o)}return o}
+function light(x,z){const l=new THREE.PointLight(0xffdcb0,17,9,1.8);l.position.set(x,2.55,z);scene.add(l);sphere(x,2.55,z,.11,new THREE.MeshStandardMaterial({color:0xffe4b6,emissive:0xffc16c,emissiveIntensity:1.5}))}
+function plant(x,z){cylinder(x,.23,z,.22,.27,.46,M(0x9c775d), 'Gul tuvagi','Dekorativ xona o‘simligi.');for(let i=0;i<7;i++){const l=sphere(x+Math.cos(i)*.19,.72+(i%3)*.12,z+Math.sin(i)*.19,.23,green);l.scale.set(.65,1.7,.55)}}
+function rug(x,z,w,d){box(x,.11,z,w,.035,d,M(0x9b8c7a,.98),'Gilam','Yumshoq dekorativ gilam.')}
+function wall(x,z,w,d,h=2.85){box(x,h/2,z,w,h,d,plaster)}
+// Whole footprint, facing the front entrance at +Z
+box(0,-.13,-.1,18,.22,18,floorMat,'Pol','Yog‘och teksturali umumiy pol.');
+box(0,2.92,-.1,18,.14,18,white);
+// outer walls: back and sides, front broken for porch/garage doors
+wall(0,-9,18,.22);wall(-9,0,.22,18);wall(9,0,.22,18);
+wall(-5.9,9,6.2,.22);wall(5.2,9,7.6,.22);wall(0,9,2.1,.22);
+// Internal partitions roughly matching plan
+wall(-3.1,-6, .16,6);wall(1.55,-6,.16,6);wall(5.7,-5.9,.16,6.2);
+wall(-6.2,-2.7,5.6,.16);wall(3.6,-2.7,3.8,.16);wall(-6.2,1.2,5.6,.16);
+wall(-5.1,4.5,.16,5);wall(1.5,4.5,.16,5);wall(5.7,4.6,.16,5);
+// porch step + entry
+box(0,.08,9.9,4.5,.16,1.6,M(0xc8c4bd));box(0,.2,9.25,3.8,.22,.7,white);
+box(-.98,1.35,8.87,.08,2.45,.12,dark);box(.98,1.35,8.87,.08,2.45,.12,dark);box(0,2.55,8.87,2,.08,.12,dark);
+box(0,1.32,8.88,1.82,2.25,.035,glass,'Kirish eshigi','Old fasaddagi katta oynavand asosiy eshik.');
+// living room front center-left, dining center
+rug(-1.9,4.2,4.8,3.3);box(-3.4,.48,4.15,2.65,.62,.9,fabric,'Divan','Mehmonxona divani.');box(-3.4,.86,3.75,2.65,.35,.18,blue);box(-4.65,.48,4.15,.2,.8,.95,wood);box(-2.15,.48,4.15,.2,.8,.95,wood);
+box(-1.7,.32,2.5,1.55,.35,.85,wood,'Jurnal stoli','Markaziy kofe stoli.');box(-1.7,.52,2.5,1.45,.05,.76,white);
+box(-6.8,1.2,2.2,.14,1.35,2.4,dark,'TV','Mehmonxona televizori.');box(-6.8,.45,2.2,.22,.65,2.5,wood);
+box(1.4,.45,4.8,2.4,.12,1.2,wood,'Ovqatlanish stoli','Oilaviy ovqatlanish stoli.');box(1.4,.54,4.8,2.28,.04,1.08,white);
+for(const x of [.45,2.35])for(const z of [4.1,5.5]){box(x,.48,z,.45,.08,.45,wood);box(x,.24,z,.07,.42,.07,dark)}
+// Bedroom 3 front-left
+rug(-6.5,5.8,3.8,3);box(-6.4,.45,5.8,2.2,.45,2.7,white,'3-yotoqxona karavoti','Uchinchi yotoqxona, 8 × 8 fut reja nisbatida.');box(-6.4,.73,4.55,2.25,.16,.35,wood);box(-7,.76,5.15,.8,.12,.75,white);box(-5.8,.76,5.15,.8,.12,.75,white);box(-8,.42,4.8,.6,.8,.6,wood,'TumBочка','Yotoqxona tumbochkasi.');light(-8,4.8);
+// Bedroom 2 rear-left
+rug(-6.1,-6.5,4,3);box(-6.2,.45,-6.1,2.25,.45,2.65,white,'2-yotoqxona karavoti','Ikkinchi yotoqxona, 9 × 8 fut.');box(-6.2,.73,-7.35,2.3,.15,.32,wood);box(-6.8,.76,-6.75,.8,.12,.7,white);box(-5.6,.76,-6.75,.8,.12,.7,white);box(-8.2,.42,-7.2,.65,.8,.65,wood);light(-8.1,-7.3);
+// Kitchen rear middle
+for(let i=0;i<3;i++){box(-1.8+i*1.45,.52,-7.7,1.3,1.02,.9,white,'Oshxona shkafi','Oshxona mebelining pastki shkafi.');box(-1.8+i*1.45,1.07,-7.7,1.32,.08,.94,wood);box(-1.8+i*1.45,1.55,-8.12,1.3,.85,.12,white)}
+box(-1.65,1.18,-5.5,2.5,.12,1.05,wood,'Oshxona oroli','Ishchi yuzasi va tayyorlash joyi.');box(-1.65,1.26,-5.5,2.35,.05,.92,white);box(-2.35,1.34,-5.5,.55,.025,.35,dark,'Plita','Oshxona plitasi.');cylinder(-.85,1.34,-5.5,.24,.24,.04,dark,'Rakvina','Oshxona rakvinasi.');
+// Bedroom 1 rear-right and ensuite
+rug(6.7,-6.2,3.8,3.5);box(6.6,.46,-6.2,2.45,.48,2.8,white,'1-yotoqxona karavoti','Asosiy yotoqxona, 10 × 9 fut.');box(6.6,.78,-7.45,2.5,.18,.3,wood);box(6,.8,-6.8,.85,.12,.8,white);box(7.2,.8,-6.8,.85,.12,.8,white);box(8.1,.42,-7.4,.65,.8,.65,wood);light(8.1,-7.4);
+box(6.9,.4,-2.5,1.5,.75,.12,white,'Ensuite dush','Asosiy yotoqxonaga tutash kichik hammom.');box(7.7,.12,-1.7,1.3,.12,1.2,glass);
+// shared bathroom and corridor fixtures
+box(-6.3,.28,-.4,1.1,.55,.65,white,'Vanna','Umumiy hammom jihozi.');cylinder(-7.7,.35,-.4,.28,.35,.55,white,'Unitaz','Hammomdagi sanitariya jihozi.');box(-6.2,1,-1.2,1.1,.06,.5,glass,'Oyna','Hammom oynasi.');
+// garage front-right, car
+box(6.9,-.015,4.4,3.8,.12,7.6,M(0x777b7d,.8),'Garaj poli','Avtomobil turargohi.');box(6.9,.12,4.4,3.5,.08,7.3,white);
+const carMat=M(0xc9d0d3,.28,.65),tire=M(0x17191c,.9),wheel=M(0x899399,.3,.8);
+box(6.9,.72,4.4,1.65,.65,4.1,carMat,'Avtomobil','Garajdagi zamonaviy sedan.');box(6.9,1.18,4.55,1.38,.52,2.05,glass);for(const x of [6.05,7.75])for(const z of [3,5.8]){cylinder(x,.42,z,.32,.32,.18,tire);cylinder(x,.42,z,.22,.22,.19,wheel)}
+// cupboards, decor and plants
+for(const [x,z] of [[-8,1.7],[8,1.8],[3,-8],[ -8,-8]])plant(x,z);
+box(3.9,.65,-1.1,.85,1.3,.45,wood,'Saqlash shkafi','Koridor uchun saqlash shkafi.');
+for(let i=0;i<3;i++){box(-4.7+i*.65,1.05,-8.6,.45,.08,.4,gold)}
+// windows and facade glazing
+for(const [x,z,w] of [[-7.5,8.87,1.8],[4.2,8.87,1.2],[-8.87,-5,1.8],[8.87,-5,1.8]]){box(x,1.7,z,w,1.45,.06,dark);box(x,1.7,z-.04,w-.12,1.32,.025,glass)}
+// Front exterior path and garden visible from the windows
+box(0,-.22,12,12,.12,4,M(0xb8b5ad));for(let i=0;i<8;i++){box(-5.2+i*1.48,-.14,12,1.25,.025,3.8,M(0xc7c3bc))}
+for(let i=0;i<6;i++)plant(-8+i*3.1,10.5);
+light(-3,1);light(4,-1);light(-6,-3);
+let yaw=0,pitch=0,active=false,locked=false;const start=document.getElementById('start');
+document.getElementById('enter').onclick=()=>{start.style.display='none';active=true;if(innerWidth>800)renderer.domElement.requestPointerLock?.()};
 document.addEventListener('pointerlockchange',()=>locked=document.pointerLockElement===renderer.domElement);
-document.addEventListener('mousemove',e=>{if(locked){yaw-=e.movementX*.0022;pitch-=e.movementY*.0022;pitch=THREE.MathUtils.clamp(pitch,-1.25,1.25)}});
-let lookPointer=null,lastX=0,lastY=0;
-renderer.domElement.addEventListener('pointerdown',e=>{if(!active||e.pointerType==='mouse'||e.target.closest?.('#mobile,#tools'))return;lookPointer=e.pointerId;lastX=e.clientX;lastY=e.clientY;renderer.domElement.setPointerCapture(e.pointerId)});
-renderer.domElement.addEventListener('pointermove',e=>{if(lookPointer!==e.pointerId)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;yaw-=dx*.006;pitch=THREE.MathUtils.clamp(pitch-dy*.006,-1.25,1.25)});
-renderer.domElement.addEventListener('pointerup',e=>{if(lookPointer===e.pointerId)lookPointer=null});renderer.domElement.addEventListener('pointercancel',()=>lookPointer=null);
-const touchMove={};document.querySelectorAll('[data-m]').forEach(b=>{const k=b.dataset.m;b.onpointerdown=e=>{e.preventDefault();touchMove[k]=true;b.setPointerCapture(e.pointerId)};const end=()=>touchMove[k]=false;b.onpointerup=end;b.onpointercancel=end;b.onlostpointercapture=end});
+document.addEventListener('mousemove',e=>{if(locked){yaw-=e.movementX*.0022;pitch=THREE.MathUtils.clamp(pitch-e.movementY*.0022,-1.15,1.15)}});
+const stick=document.getElementById('stick'),knob=document.getElementById('knob');let joyId=null,jx=0,jz=0;
+function setJoy(e){const r=stick.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,dx=e.clientX-cx,dy=e.clientY-cy,lim=r.width*.34,len=Math.hypot(dx,dy),k=Math.min(1,lim/Math.max(1,len));jx=dx*k/lim;jz=dy*k/lim;knob.style.transform='translate('+dx*k+'px,'+dy*k+'px)'}
+stick.addEventListener('pointerdown',e=>{e.preventDefault();joyId=e.pointerId;stick.setPointerCapture(joyId);setJoy(e)});stick.addEventListener('pointermove',e=>{if(e.pointerId===joyId)setJoy(e)});function endJoy(){joyId=null;jx=jz=0;knob.style.transform='translate(0,0)'}stick.addEventListener('pointerup',endJoy);stick.addEventListener('pointercancel',endJoy);stick.addEventListener('lostpointercapture',endJoy);
+let lookId=null,lx=0,ly=0;renderer.domElement.addEventListener('pointerdown',e=>{if(!active||e.pointerType==='mouse'||e.clientX<innerWidth*.42)return;lookId=e.pointerId;lx=e.clientX;ly=e.clientY;renderer.domElement.setPointerCapture(e.pointerId)});renderer.domElement.addEventListener('pointermove',e=>{if(e.pointerId!==lookId)return;const dx=e.clientX-lx,dy=e.clientY-ly;lx=e.clientX;ly=e.clientY;yaw-=dx*.006;pitch=THREE.MathUtils.clamp(pitch-dy*.006,-1.15,1.15)});renderer.domElement.addEventListener('pointerup',e=>{if(e.pointerId===lookId)lookId=null});renderer.domElement.addEventListener('pointercancel',()=>lookId=null);
+const ray=new THREE.Raycaster(),mouse=new THREE.Vector2();let downX=0,downY=0;renderer.domElement.addEventListener('pointerdown',e=>{downX=e.clientX;downY=e.clientY});renderer.domElement.addEventListener('pointerup',e=>{if(!active||Math.hypot(e.clientX-downX,e.clientY-downY)>12||e.clientX<innerWidth*.42)return;mouse.x=e.clientX/innerWidth*2-1;mouse.y=-(e.clientY/innerHeight)*2+1;ray.setFromCamera(mouse,camera);const hit=ray.intersectObjects(clickable,false)[0];if(hit){document.getElementById('infotitle').textContent=hit.object.userData.name;document.getElementById('infotext').textContent=hit.object.userData.desc;document.getElementById('info').style.display='block';clearTimeout(window.infotimer);window.infotimer=setTimeout(()=>document.getElementById('info').style.display='none',3500)}});
 document.getElementById('full').onclick=()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.()};
-let last=performance.now();function animate(t){requestAnimationFrame(animate);const dt=Math.min((t-last)/1000,.04);last=t;
-const f=(keys.KeyW||keys.ArrowUp||touchMove.forward?1:0)-(keys.KeyS||keys.ArrowDown||touchMove.back?1:0);const s=(keys.KeyD||keys.ArrowRight||touchMove.right?1:0)-(keys.KeyA||keys.ArrowLeft||touchMove.left?1:0);const speed=4.2*dt;const nx=camera.position.x+(-Math.sin(yaw)*f+Math.cos(yaw)*s)*speed;const nz=camera.position.z+(-Math.cos(yaw)*f-Math.sin(yaw)*s)*speed;
-camera.position.x=THREE.MathUtils.clamp(nx,-13.4,13.4);camera.position.z=THREE.MathUtils.clamp(nz,-15.4,4.4);camera.position.y=1.65;camera.rotation.order='YXZ';camera.rotation.set(pitch,yaw,0);
-const x=camera.position.x,z=camera.position.z;let r='LIVING ROOM',n='The heart of the home';if(x< -5){r='KITCHEN';n='Made for gathering'}else if(x>5){r='MASTER BEDROOM';n='A quiet place to reset'}else if(z< -6){r='CREATIVE STUDIO';n='Ideas live here'}document.getElementById('room').textContent=r;document.getElementById('roomname').textContent=n;
-renderer.render(scene,camera)}
-requestAnimationFrame(animate);
-addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2))});
+document.getElementById('reset').onclick=()=>{camera.position.set(0,1.65,5.8);yaw=0;pitch=0};
+const keys={};addEventListener('keydown',e=>keys[e.code]=true);addEventListener('keyup',e=>keys[e.code]=false);
+let prev=performance.now();function animate(now){requestAnimationFrame(animate);const dt=Math.min((now-prev)/1000,.04);prev=now;
+const f=-jz+(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0),s=jx+(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0);const len=Math.max(1,Math.hypot(f,s)),speed=4.1*dt;const nx=camera.position.x+((-Math.sin(yaw)*f+Math.cos(yaw)*s)/len)*speed,nz=camera.position.z+((-Math.cos(yaw)*f-Math.sin(yaw)*s)/len)*speed;
+camera.position.x=THREE.MathUtils.clamp(nx,-8.1,8.1);camera.position.z=THREE.MathUtils.clamp(nz,-8.1,8.1);camera.position.y=1.65;camera.rotation.order='YXZ';camera.rotation.set(pitch,yaw,0);
+const x=camera.position.x,z=camera.position.z;let label='LIVING / DINING',title='Mehmonxona va ovqatlanish';if(z>2&&x>3.5){label='GARAGE';title='Garaj'}else if(z>2&&x< -4.5){label='BEDROOM 3';title='3-yotoqxona'}else if(z< -3.2&&x< -3.3){label='BEDROOM 2';title='2-yotoqxona'}else if(z< -3.2&&x>3.3){label='BEDROOM 1';title='Asosiy yotoqxona'}else if(z< -3.2){label='KITCHEN';title='Oshxona'}else if(x< -4.5){label='BATHROOM';title='Hammom'}else if(x>4.5&&z<1){label='ENSUITE';title='Ensuite'}document.getElementById('room').textContent=label;document.getElementById('roomname').textContent=title;renderer.render(scene,camera)}
+requestAnimationFrame(animate);addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.8))});
 </script></body></html>
